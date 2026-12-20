@@ -9,7 +9,7 @@ function server(){
     getSheetByName:name=>tables.get(name),
     insertSheet(name){
       const rows=[];
-      const sheet={rows,getLastRow:()=>rows.length,setFrozenRows(){},appendRow:row=>rows.push([...row]),getRange(r,c,n,w){return {
+      const sheet={rows,deleteRow:index=>rows.splice(index-1,1),getLastRow:()=>rows.length,setFrozenRows(){},appendRow:row=>rows.push([...row]),getRange(r,c,n,w){return {
         getValues:()=>rows.slice(r-1,r-1+n).map(row=>Array.from({length:w},(_,i)=>row[c-1+i]??'')),
         setValues:values=>values.forEach((row,i)=>{rows[r-1+i]||=[];row.forEach((value,j)=>rows[r-1+i][c-1+j]=value)})
       }}};
@@ -126,4 +126,20 @@ test('admin requires authentication, edits records with revisions, and demo bloc
  assert.equal(api.post(submission({studentId:'10102'})).ok,false);
  assert.equal(request('admin_logout').ok,true);
  assert.equal(request('admin_list').ok,false);
+});
+
+test('numeric spreadsheet student IDs can be listed and edited, authenticated deletion is revision-safe',()=>{
+ const api=server();api.post(submission());api.post(submission({studentId:'10102'}));
+ const sheet=api.tables.get('UltimateRankings');sheet.rows[1][11]=10101;
+ const token=api.post({system:'ultimate',action:'admin_login',pin:'test-pin'}).token;
+ const request=(action,fields={})=>api.post({system:'ultimate',action,adminToken:token,...fields});
+ const original=request('admin_list').entries.find(entry=>entry.studentId==='10101');
+ assert.equal(typeof original.studentId,'string');
+ const changed=request('admin_edit',{...original,studentId:10101,studentName:'수정 성공',totalElapsedMs:123456});
+ assert.equal(changed.ok,true);assert.equal(changed.entry.studentId,'10101');
+ assert.equal(api.post({system:'ultimate',action:'admin_delete',...changed.entry}).ok,false);
+ assert.equal(request('admin_delete',original).ok,false);
+ assert.equal(request('admin_delete',changed.entry).ok,true);
+ assert.equal(request('admin_delete',changed.entry).ok,true);
+ const remaining=request('admin_list').entries;assert.equal(remaining.length,1);assert.equal(remaining[0].studentId,'10102');
 });

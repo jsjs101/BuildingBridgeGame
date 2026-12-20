@@ -29,11 +29,14 @@
    const cell=document.createElement('td'),button=document.createElement('button');
    button.textContent='수정';button.disabled=!entry.studentId;
    button.onclick=()=>{
+    if(saving)return;
     editing=entry;$('editStudent').textContent=entry.studentId;
     $('editName').value=entry.studentName;$('editTime').value=entry.totalElapsedMs?entry.totalElapsedMs/1000:'';
     $('editAttempts').value=entry.attempts;$('editDifficulty').value=entry.difficulty;$('editStatus').textContent='';$('editor').showModal();
    };
-   cell.append(button);row.append(cell);$('records').append(row);
+   const remove=document.createElement('button');remove.type='button';remove.textContent='삭제';remove.className='adminDanger';
+   remove.disabled=!entry.recordKey&&!entry.studentId;remove.onclick=()=>deleteRecord(entry,remove);
+   cell.className='recordActions';cell.append(button,remove);row.append(cell);$('records').append(row);
   }
  }
  async function load(board){
@@ -60,20 +63,40 @@
   event.preventDefault();if(saving)return;
   saving=true;
   const button=$('editForm').querySelector('button'),label=button.textContent;
-  button.disabled=true;$('editCancel').disabled=true;button.textContent='저장 중…';$('editStatus').textContent='변경 사항을 서버에 저장하고 있습니다.';
-  const payload={studentId:editing.studentId,revision:editing.revision,studentName:$('editName').value.trim(),difficulty:$('editDifficulty').value,totalElapsedMs:Math.round(Number($('editTime').value)*1000),attempts:Number($('editAttempts').value)};
+  button.disabled=true;$('editCancel').disabled=true;$('editDelete').disabled=true;button.textContent='저장 중…';$('editStatus').textContent='변경 사항을 서버에 저장하고 있습니다.';
+  const payload={recordKey:editing.recordKey,studentId:String(editing.studentId).trim(),revision:editing.revision,studentName:$('editName').value.trim(),difficulty:$('editDifficulty').value,totalElapsedMs:Math.round(Number($('editTime').value)*1000),attempts:Number($('editAttempts').value)};
   try{
    const result=await api('admin_edit',payload);
    if(result.entry){
-    entries=entries.map(entry=>entry.studentId===payload.studentId?result.entry:entry);
+    entries=entries.map(entry=>String(entry.studentId)===payload.studentId?result.entry:entry);
     await load({entries,demoMode:demo});
    }else{
     void load().catch(error=>{$('status').textContent='저장은 완료됐지만 목록을 갱신하지 못했습니다. '+error.message});
    }
    $('editor').close();$('status').textContent='기록을 저장했습니다.';
   }catch(error){$('editStatus').textContent=error.message}
-  finally{saving=false;button.disabled=false;$('editCancel').disabled=false;button.textContent=label}
+  finally{saving=false;button.disabled=false;$('editCancel').disabled=false;$('editDelete').disabled=false;button.textContent=label}
  };
+ async function deleteRecord(entry,button){
+  if(saving)return;
+  const student=entry.studentId||entry.studentMask;
+  if(!confirm(student+' '+(entry.studentName||'미등록')+' 기록을 삭제할까요? 삭제한 기록은 복원할 수 없습니다.'))return;
+  saving=true;
+  const label=button.textContent;
+  button.disabled=true;button.textContent='삭제 중…';
+  const formButtons=[...$('editForm').querySelectorAll('button')];
+  formButtons.forEach(control=>{control.disabled=true});
+  const status=$('editor').open?$('editStatus'):$('status');
+  status.textContent='기록을 삭제하고 있습니다.';
+  try{
+   await api('admin_delete',{recordKey:entry.recordKey,studentId:String(entry.studentId||''),difficulty:entry.difficulty,revision:entry.revision});
+   entries=entries.filter(record=>entry.recordKey?record.recordKey!==entry.recordKey:String(record.studentId)!==String(entry.studentId));
+   if($('editor').open)$('editor').close();
+   await load({entries,demoMode:demo});$('status').textContent='기록을 삭제했습니다.';
+  }catch(error){status.textContent=error.message}
+  finally{saving=false;button.disabled=false;button.textContent=label;formButtons.forEach(control=>{control.disabled=false})}
+ }
+ $('editDelete').onclick=()=>deleteRecord(editing,$('editDelete'));
  $('logout').onclick=async()=>{
   try{await api('admin_logout')}catch(error){console.warn(error)}
   token=null;sessionStorage.removeItem(key);entries=[];render();$('dashboard').hidden=true;$('login').hidden=false;$('status').textContent='로그아웃했습니다.';

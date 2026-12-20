@@ -65,3 +65,9 @@ td button{padding:7px 14px;min-height:34px;background:transparent}
 
 .adminEditor button:not(.adminPrimary){background:#22333f;color:#e2ecf1;border-color:#475d6c}
 .adminEditor button.adminPrimary{background:#abd4c7;color:#132c2b;border-color:#abd4c7}
+
+.recordActions{white-space:nowrap}.recordActions button+button{margin-left:8px}
+button.adminDanger,.adminEditor button.adminDanger{color:#f0b4b0;background:#36272d;border-color:#805358}
+button.adminDanger:hover:not(:disabled),.adminEditor button.adminDanger:hover:not(:disabled){background:#4a3037;border-color:#b4747a}
+.adminEditorActions .adminDanger{margin-left:auto}
+@media(max-width:500px){.adminEditorActions{flex-wrap:wrap}.adminEditorActions .adminDanger{margin-left:0}}

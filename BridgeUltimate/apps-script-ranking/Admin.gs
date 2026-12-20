@@ -26,22 +26,33 @@ function ultimateAdmin_(input){
     }
     const sheet=ultimateSheet_(),count=sheet.getLastRow()-1;
     const rows=count?sheet.getRange(2,1,count,ULTIMATE_COLUMNS.length).getValues():[];
-    if(input.action==='admin_edit'){
-      const key=ultimateIdentity_(input),index=rows.findIndex(row=>row[0]===key);
-      if(index<0)throw new Error('해당 학번의 기록이 없습니다.');
+    if(input.action==='admin_edit'||input.action==='admin_delete'){
+      const studentId=String(input.studentId||'').trim();
+      const key=input.recordKey||ultimateIdentity_({...input,studentId});
+      if(typeof key!=='string'||!/^[a-f0-9]{64}$/.test(key))throw new Error('기록 식별자를 확인하세요.');
+      const index=rows.findIndex(row=>row[0]===key);
+      if(index<0){
+        if(input.action==='admin_delete')return ultimateResponse_({ok:true,deletedKey:key});
+        throw new Error('해당 학번의 기록이 없습니다.');
+      }
+      const row=rows[index];
+      if(row[7]!==input.revision)throw new Error('다른 작업으로 기록이 변경됐습니다. 목록을 새로고침하세요.');
+      if(input.action==='admin_delete'){
+        sheet.deleteRow(index+2);SpreadsheetApp.flush();
+        return ultimateResponse_({ok:true,deletedKey:key});
+      }
+      if(key!==ultimateIdentity_({...input,studentId}))throw new Error('학번과 기록 식별자가 다릅니다.');
       const name=typeof input.studentName==='string'?input.studentName.trim():'';
       if(!name||name.length>30||/^[=+@-]|[\x00-\x1f<>]/.test(name))throw new Error('이름을 확인하세요.');
       const duration=Math.round(rankingNumber_(input.totalElapsedMs,1,604800000));
       const attempts=rankingNumber_(input.attempts,1,100000);
       if(!Number.isInteger(attempts))throw new Error('시도 횟수는 정수로 입력하세요.');
-      const row=rows[index];
-      if(row[7]!==input.revision)throw new Error('다른 작업으로 기록이 변경됐습니다. 목록을 새로고침하세요.');
-      row[11]=input.studentId;row[12]=name;row[13]=attempts;row[14]=duration;row[1]=input.difficulty;row[7]=Utilities.getUuid();
+      row[11]=studentId;row[12]=name;row[13]=attempts;row[14]=duration;row[1]=input.difficulty;row[7]=Utilities.getUuid();
       sheet.getRange(index+2,1,1,ULTIMATE_COLUMNS.length).setValues([row]);SpreadsheetApp.flush();
-      return ultimateResponse_({ok:true,entry:{studentId:row[11],studentName:row[12],attempts:row[13],totalElapsedMs:row[14],difficulty:row[1],revision:row[7]}});
+      return ultimateResponse_({ok:true,entry:{recordKey:row[0],studentId:String(row[11]||''),studentName:row[12],attempts:row[13],totalElapsedMs:row[14],difficulty:row[1],revision:row[7]}});
     }
     if(input.action!=='admin_list')throw new Error('지원하지 않는 관리 작업입니다.');
-    return ultimateResponse_({ok:true,demoMode:properties.getProperty('ULTIMATE_DEMO_MODE')==='true',entries:rows.map(row=>({studentId:row[11]||'',studentMask:row[10],studentName:row[12]||'',attempts:Number(row[13])||1,totalElapsedMs:row[14]||null,difficulty:row[1],revision:row[7]}))});
+    return ultimateResponse_({ok:true,demoMode:properties.getProperty('ULTIMATE_DEMO_MODE')==='true',entries:rows.map(row=>({recordKey:row[0],studentId:String(row[11]||''),studentMask:row[10],studentName:row[12]||'',attempts:Number(row[13])||1,totalElapsedMs:row[14]||null,difficulty:row[1],revision:row[7]}))});
   }catch(error){console.error(error);return ultimateResponse_({ok:false,error:error.message})}
   finally{if(lock.hasLock())lock.releaseLock()}
 }
