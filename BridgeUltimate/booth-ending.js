@@ -140,7 +140,7 @@ function buildEndingBridge(entry,index){
       add([[x,9.12,z],[x+length,9.12,z+.2],[x+length*.7,9.12,z+.6]],tint(water,19));
     }
   }
-  buildEndingLandmarks(faces,index,leftY,rightY,snow,(x,z,y)=>endingTerrainHeight(terrain,x,z,y));
+  buildEndingLandmarks(faces,entry.sceneryIndex??index,leftY,rightY,snow,(x,z,y)=>endingTerrainHeight(terrain,x,z,y));
   const prepare=(list,lod)=>list.map(face=>{
     const vertices=face.vertices.map(([x,y,z])=>[x+offset,y,z]);
     return {vertices,color:face.color,lod,water:!!face.water};

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>종합 랭킹 · TRUSS LAB 운영</title>
+  <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="ranking-monitor.css?v=ccd9392bfbe7">
+</head>
+<body>
+  <main class="monitor">
+    <header class="pageHeader">
+      <div class="brand"><strong>TRUSS LAB</strong><span>부스 운영</span></div>
+      <nav aria-label="운영 메뉴"><button id="demoToggle" type="button" aria-pressed="false">테스트 데이터</button><a href="developer.html">기록 관리</a><button id="fullscreen" type="button">전체 화면</button></nav>
+    </header>
+    <p id="status" class="pageStatus" role="status" hidden></p>
+    <p id="demoNotice" class="demoNotice" role="status" hidden>테스트 데이터 500명 · 실제 기록에 저장되지 않습니다. 갱신할 때마다 테스트 완주 알림이 추가됩니다.</p>
+    <section id="dashboard" class="dashboard" aria-busy="true">
+      <div class="pageHeading"><h1>종합 랭킹</h1><div class="connection"><span id="live" class="live" role="status">연결 중</span><span id="syncedAt">—</span><button id="refresh" type="button">새로고침</button></div></div>
+      <div class="summary" aria-label="운영 현황">
+        <div><span>완주 참가자</span><strong id="participantCount">—</strong></div>
+        <div><span>최단 시간</span><strong id="bestTime">—</strong></div>
+        <div><span>누적 완주 접수</span><strong id="arrivalCount">—</strong></div>
+      </div>
+      <div class="boardLayout">
+        <section class="rankingPanel" aria-labelledby="rankingTitle">
+          <div class="panelHeader"><h2 id="rankingTitle">전체 순위</h2><span id="visibleCount" class="muted">—</span></div>
+          <div class="filters"><label class="search"><span class="srOnly">학번·이름 검색</span><input id="search" type="search" placeholder="학번 또는 이름 검색" autocomplete="off"></label><label><span class="srOnly">난이도</span><select id="difficulty"><option value="all">전체 난이도</option><option value="easy">쉬움</option><option value="hard">어려움</option></select></label></div>
+          <div id="tableScroll" class="tableScroll" tabindex="0" role="region" aria-label="종합 랭킹 목록"><table><colgroup><col class="rankColumn"><col class="studentColumn"><col><col class="difficultyColumn"><col class="attemptsColumn"><col class="timeColumn"></colgroup><thead><tr><th scope="col">순위</th><th scope="col">학번</th><th scope="col">이름</th><th scope="col">난이도</th><th scope="col">시도</th><th scope="col">총 시간</th></tr></thead><tbody id="rankings"></tbody></table><p id="emptyRankings" class="empty">랭킹을 불러오는 중입니다.</p></div>
+        </section>
+        <aside class="timelinePanel" aria-labelledby="timelineTitle">
+          <div class="panelHeader"><h2 id="timelineTitle">완주 타임라인</h2><label class="alertToggle"><input id="alerts" type="checkbox" checked><span>새 기록 알림</span></label></div>
+          <div id="timelineScroll" class="timelineScroll" tabindex="0" role="region" aria-label="완주 접수 내역"><ol id="timeline"></ol><p id="emptyTimeline" class="empty">완주 내역을 불러오는 중입니다.</p><button id="older" class="older" type="button" hidden>이전 기록 더 보기</button></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <dialog id="arrival" aria-labelledby="arrivalTitle">
+    <div class="arrivalHeader"><span class="eyebrow" id="arrivalTitle">새 완주 기록</span><span id="queued" class="muted"></span></div>
+    <h2 id="arrivalName"></h2><p id="arrivalStudent" class="arrivalStudent"></p>
+    <div class="arrivalScore"><div><span>접수 당시 종합 순위</span><strong id="arrivalRank"></strong></div><div><span>총 시간</span><strong id="arrivalTime"></strong></div></div>
+    <dl class="arrivalDetails"><div><dt>난이도</dt><dd id="arrivalDifficulty"></dd></div><div><dt>시도 횟수</dt><dd id="arrivalAttempts"></dd></div><div><dt>접수 시각</dt><dd id="arrivalAt"></dd></div></dl>
+    <div class="arrivalActions"><button id="showRecord" type="button">목록에서 보기</button><button id="dismissAll" type="button" hidden>모두 확인</button><button id="dismiss" class="primary" type="button">확인</button></div>
+  </dialog>
+  <script src="booth-file-assets.js?v=279634c94f42"></script>
+  <script src="ranking-monitor.js?v=b28464d8b683"></script>
+</body>
+</html>

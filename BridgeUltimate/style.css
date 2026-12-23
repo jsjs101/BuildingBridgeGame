@@ -1625,8 +1625,8 @@ body.ui-advanced .hoverInspector{font-size:11px!important}
 .localAiAction{height:34px;border:1px solid #62e1ae;background:#13221b;color:#bff6dc;padding:0 11px;cursor:pointer;font:900 8px var(--mono);letter-spacing:.08em;white-space:nowrap}
 .localAiAction:hover{background:#183027}.localAiAction:disabled{opacity:.45;cursor:not-allowed}
 .localAiStatus{display:flex;justify-content:space-between;gap:8px;margin-top:7px;color:#6e7d85;font:800 7px/1.45 var(--mono);letter-spacing:.04em}.localAiStatus b{color:#93a3aa;text-align:right}.localAiStatus .ok{color:#62e1ae!important}.localAiStatus .warn{color:#e7b95f!important}.localAiStatus .bad{color:#ee6472!important}
-.localAiMessages{overflow:auto;padding:12px;display:flex;flex-direction:column;gap:9px;scrollbar-width:thin;scrollbar-color:#43505a #0a0f12}
-.localAiMsg{max-width:91%;padding:9px 10px;border:1px solid #344049;background:#0e151a;color:#cbd6da;font:700 10px/1.58 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.localAiMessages{min-height:0;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:14px;scrollbar-width:thin;scrollbar-color:#43505a #0a0f12}
+.localAiMsg{max-width:94%;flex-shrink:0;padding:12px 14px;border:1px solid #344049;background:#0e151a;color:#cbd6da;font:700 10px/1.58 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
 .localAiMsg.user{align-self:flex-end;border-color:#3d725f;background:#102019;color:#dff8ee}.localAiMsg.assistant{align-self:flex-start;border-left:3px solid #62e1ae}.localAiMsg.system{align-self:stretch;max-width:100%;border-color:#574c2b;border-left:3px solid #d7b94d;background:#16140d;color:#bcb386;font-size:8.5px}
 .localAiMsg .who{display:block;margin-bottom:4px;color:#66757d;font:900 7px var(--mono);letter-spacing:.12em}.localAiMsg.user .who{color:#6fb89d}.localAiMsg.assistant .who{color:#62e1ae}
 .localAiMsg.assistant{min-width:0;box-sizing:border-box}
@@ -1832,7 +1832,7 @@ body.tutorial-mode .stageTutorialPanel.tutorialWindow.is-moved{
 .coachAdvice{border-radius:0 6px 6px 0}
 .coachMeta{line-height:1.7;letter-spacing:.02em;word-break:normal}
 .localAiDock{
-  --ai-panel-width:min(420px,calc(100vw - 64px));
+  --ai-panel-width:min(620px,calc(100vw - 48px));
   position:fixed;right:0;top:var(--topbar-h,64px);bottom:var(--toolbar-h,82px);
   width:var(--ai-panel-width);z-index:900;transform:translateX(100%);
   transition:transform .2s ease;font-family:"Noto Sans KR",Arial,sans-serif;pointer-events:none;
@@ -1853,8 +1853,8 @@ body.tutorial-mode .stageTutorialPanel.tutorialWindow.is-moved{
 #localAiTab[aria-expanded="true"]{background:#204735;border-color:#8bd7b4}
 body.tutorial-mode:not(.tutorial-ai) #localAiTab{display:none}
 .localAiTab .localAiTabLed{flex:none;width:5px;height:5px;border-radius:50%}
-.localAiPanel{border-radius:0;border:1px solid #52695f;border-right:0;box-shadow:none;grid-template-rows:auto auto minmax(80px,1fr) auto auto;overflow-y:auto}
-.localAiSetup{max-height:190px;overflow:auto;min-height:0}
+.localAiPanel{border-radius:0;border:1px solid #52695f;border-right:0;box-shadow:none;grid-template-rows:auto auto minmax(0,1fr) auto auto;overflow:hidden}
+.localAiSetup{max-height:min(220px,25dvh);overflow:auto;min-height:0}
 .localAiConnection{margin:8px 0}
 .localAiConnection summary,.localAiFoot summary{cursor:pointer;color:#a5c8b9;font-size:12px;line-height:1.6}
 .localAiConnection[open] .localAiProviderPane{margin-top:8px}
@@ -1875,7 +1875,7 @@ body.reduced-motion .localAiDock{transition:none}
 .localAiAction,.localAiSend{font:700 12px/1.4 "Noto Sans KR",Arial,sans-serif;letter-spacing:0}
 .localAiStatus{font:500 11px/1.5 "Noto Sans KR",Arial,sans-serif;letter-spacing:0}
 .localAiStatus b{flex:none;max-width:90px}
-.localAiMsg,.localAiMsg.system{font:500 13px/1.7 "Noto Sans KR",Arial,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.localAiMsg,.localAiMsg.system{font:500 14px/1.8 "Noto Sans KR",Arial,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
 .localAiMsg .who{font-size:10px;letter-spacing:.02em}
 .localAiQuick button{font:600 11px/1.5 "Noto Sans KR",Arial,sans-serif;letter-spacing:0}
 .localAiInput{font:500 13px/1.6 "Noto Sans KR",Arial,sans-serif}
@@ -2789,10 +2789,20 @@ body[data-game-phase="test"] #testBtn{border-color:#c5a46c}
 .materialStock.isUnlimited .materialStockValue{font-size:19px}
 @media(max-width:1199px){.materialStock{gap:3px;padding-inline:5px}.materialStockLabel{font-size:9px}}
 
-.localAiQuick{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;overflow:visible;padding:10px 12px;background:#101a1e}
+.localAiQuick{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;max-height:130px;overflow:auto;padding:10px 12px;background:#101a1e}
 .localAiQuick::before{content:'이 단계 추천 질문';color:#a7bdb7;font:600 11px/1.5 "Malgun Gothic",sans-serif;letter-spacing:.03em}
 .localAiQuick button{display:flex;justify-content:space-between;align-items:center;gap:10px;min-width:0;text-align:left;white-space:normal;padding:8px 10px;border:1px solid #344a47;border-radius:5px;background:#152421;color:#c2d9d0;font:600 12px/1.5 "Malgun Gothic",sans-serif;transition:background .16s,border-color .16s}
 .localAiQuick button::after{content:'+';flex:none;color:#9ac6b3;font:400 17px/1 var(--mono)}
 .localAiQuick button:hover:not(:disabled){background:#1c312a;border-color:#709c89;color:#e1eee7}
 .localAiQuick button:focus-visible{outline:2px solid #a3d6bd;outline-offset:2px}
 .localAiQuick button:disabled{opacity:.45;cursor:default}
+
+.localAiPreferences>summary{display:flex;align-items:center;gap:10px;cursor:pointer;padding:5px 0;color:#d6e9df;font:600 13px/1.6 "Malgun Gothic",sans-serif;list-style:none}
+.localAiPreferences>summary::-webkit-details-marker{display:none}
+.localAiPreferences>summary::before{content:'›';font-size:20px;line-height:1;transition:transform .15s}
+.localAiPreferences[open]>summary::before{transform:rotate(90deg)}
+.localAiPreferences>summary span{margin-left:auto;color:#9db7ae;font-size:11px;font-weight:400}
+.localAiPreferences>summary:focus-visible{outline:2px solid #9bd6be;outline-offset:3px}
+@media(max-height:700px){.localAiQuick{max-height:64px}.localAiMessages{padding:12px;gap:10px}.localAiInput{height:60px;min-height:48px}}
+@media(max-height:500px){.localAiPanel{overflow-y:auto;grid-template-rows:auto auto minmax(60px,1fr) auto auto}.localAiSetup{max-height:120px}.localAiQuick{max-height:64px}}
+@media(max-width:600px){.localAiPreferences>summary span{font-size:10px}.localAiMsg,.localAiMsg.system{font-size:13px}.localAiMessages{padding:12px}}

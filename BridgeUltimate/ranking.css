@@ -32,7 +32,6 @@
 .ultimateRanking .isMine td{color:#ccf0de}
 .ultimateRanking tr:last-child td{border-bottom:0}
 .ultimateStanding{animation:ultimateScoreIn .45s 1s both}
-.ultimateRankingNote{font-size:12px}
 .ultimateOverwrite{margin-block:22px;padding:18px 20px;background:#213b40;border-left:2px solid #a5dec3}
 .ultimateOverwrite h2{margin:0 0 8px}
 .ultimateOverwrite p{font-size:13px}
@@ -67,3 +66,49 @@
 @keyframes ultimateScoreIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.ultimateScoreCard,.ultimateStanding{animation:none}}
 @media(max-width:540px){.ultimateRankingReveal,.boothDeveloperActions{grid-template-columns:1fr}.ultimateScoreCard{padding:20px}.ultimateRankingFooter button{flex:1 1 auto}.ultimateRanking th,.ultimateRanking td{padding:12px}.ultimateRankingFooter{margin-top:20px}}
+
+.rankExperience{width:100vw;max-width:none;height:100dvh;max-height:100dvh;margin:0;border:0;border-radius:0;padding:clamp(20px,3vw,48px) clamp(20px,5vw,80px);background:#112831;display:grid;grid-template-rows:auto auto minmax(0,1fr);overflow:hidden}
+.rankExperience::backdrop{background:#112831}
+.rankExperience>h1{font-size:clamp(20px,2.5vw,32px);margin-bottom:14px}
+.rankExperience .ultimateModalBrand{margin-bottom:8px;color:#a6d4c0}
+.rankExperience .ultimateRankingContent{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:0}
+.rankExperience .ultimateRankingStatus{grid-row:1;font-size:12px;color:#a7c4c6;margin:0 0 14px;min-height:20px}
+.rankExperience .ultimateRankingReveal{grid-row:2;position:relative;display:grid;grid-template-columns:minmax(0,1fr);min-height:0}
+.rankExperience .ultimateRankingFooter{grid-row:3;margin-top:16px;padding-top:16px;justify-content:flex-end}
+.rankExperience .ultimateRankingFooter .rankSkip{margin-right:auto}
+.rankStage{position:relative;min-height:0;display:grid;place-content:center;text-align:center;isolation:isolate;overflow:hidden}
+.rankBlueprint{position:absolute;width:100%;height:70%;left:0;bottom:5%;z-index:-1;opacity:.22;fill:none;stroke:#9cdbc4;stroke-width:1;vector-effect:non-scaling-stroke}
+.rankBlueprint path{stroke-dasharray:1;stroke-dashoffset:1;animation:rankBridgeDraw 2s cubic-bezier(.2,.7,.2,1) forwards}
+.rankKicker{color:#bbd9d1;font:600 12px/1.5 var(--mono,monospace);letter-spacing:.16em;margin-bottom:24px}
+.rankTime,.rankPosition{grid-area:2/1;display:grid;gap:18px;justify-items:center;transition:opacity .45s ease,transform .6s cubic-bezier(.2,.7,.2,1);min-width:0}
+.rankTime>span,.rankPosition>span{font-size:clamp(14px,2vw,20px);color:#c3dcd7;letter-spacing:.12em}
+.rankTime strong,.rankPosition strong{font-family:var(--mono,monospace);font-weight:500;font-variant-numeric:tabular-nums;line-height:1.15}
+.rankTime strong{font-size:clamp(44px,8vw,116px);letter-spacing:-.06em;color:#e6f6ec}
+.rankPosition strong{font-size:clamp(70px,13vw,166px);color:#d9c48a;letter-spacing:-.07em}
+.rankTime small,.rankPosition small{font-size:clamp(13px,1.5vw,17px);color:#a5c5c1;overflow-wrap:anywhere}
+.rankPosition{opacity:0;transform:translateY(30px) scale(.95);pointer-events:none}
+.rankExperience[data-phase="rank"] .rankTime{opacity:0;transform:translateY(-24px) scale(1.02)}
+.rankExperience[data-phase="rank"] .rankPosition{opacity:1;transform:none}
+.rankExperience[data-phase="rank"] .rankBlueprint{opacity:.4}
+.rankBoard{display:flex;flex-direction:column;min-height:0;animation:rankBoardIn .5s ease both}
+.rankBoardHead{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:12px 0 0}
+.rankBoardHead h2{font-size:clamp(24px,3vw,36px);font-weight:500;letter-spacing:.08em;margin:0}
+.rankExperience .rankPersonal{color:#b1e5c9;font:500 14px/1.6 var(--mono,monospace);text-align:right;margin:0}
+.rankExperience .ultimateStandingWrap{flex:1;min-height:0;margin-top:6px;border-color:#3d6065;overflow:auto;scroll-padding-block:48px}
+.rankExperience .ultimateStanding{animation:none}
+.rankExperience .ultimateStanding thead{position:sticky;top:0;z-index:1;background:#122831}
+.rankExperience th,.rankExperience td{padding:clamp(13px,2vh,22px) 20px}
+.rankExperience td:first-child{font-size:18px;font-weight:600;white-space:nowrap;min-width:78px}
+.rankExperience td:last-child{font-size:18px;color:#d8e9e3}
+.rankExperience tbody tr{animation:rankRowIn .4s both;animation-delay:var(--row-delay)}
+.rankExperience tr.isMine{background:#285045;box-shadow:inset 4px 0 #b6e9cf;animation-name:rankRowIn,rankMinePulse;animation-duration:.4s,1.4s;animation-delay:var(--row-delay),.7s;animation-iteration-count:1,2}
+.rankExperience .isMine td{color:#e0ffeb;font-weight:600}
+.rankMe{display:inline-block;margin-left:10px;padding:2px 7px;border:1px solid #9fd5b5;border-radius:3px;font-size:10px;color:#c9f4d9;white-space:nowrap;vertical-align:middle}
+@keyframes rankBridgeDraw{to{stroke-dashoffset:0}}
+@keyframes rankBoardIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes rankRowIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+@keyframes rankMinePulse{50%{background-color:#396b56}}
+@media(max-width:700px){.rankExperience{padding:22px 18px}.rankBoardHead{align-items:flex-start;flex-direction:column;gap:10px}.rankExperience .rankPersonal{text-align:left}.rankExperience th,.rankExperience td{padding:14px 12px}.rankExperience td:first-child,.rankExperience td:last-child{font-size:15px}.rankKicker{margin-bottom:18px}.rankExperience .ultimateRankingFooter button{flex:1 1 auto}}
+@media(max-height:600px){.rankExperience{padding:16px 24px}.rankExperience>h1{font-size:20px;margin-bottom:6px}.rankExperience .ultimateModalBrand{font-size:10px}.rankKicker{margin-bottom:10px}.rankTime,.rankPosition{gap:10px}.rankTime strong{font-size:60px}.rankPosition strong{font-size:80px}.rankExperience .ultimateRankingFooter{margin-top:8px;padding-top:8px}}
+@media(prefers-reduced-motion:reduce){.rankExperience .rankBlueprint path,.rankExperience .rankBoard,.rankExperience tbody tr{animation:none}.rankExperience .rankBlueprint path{stroke-dashoffset:0}.rankTime,.rankPosition{transition:none}}
+body.reduced-motion .rankExperience *,body.reduce-motion .rankExperience *{animation:none;transition:none}

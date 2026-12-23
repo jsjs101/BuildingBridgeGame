@@ -269,6 +269,7 @@ function mountLevelDiorama(root, levels, {selectedId, unlock, reducedMotion, sta
 }
 
 function buildDiorama(level,index,fullscreen){
+  const environmentIndex=level.environmentIndex??index;
   const palettes=[
     [[165,199,151],[147,129,109],[76,155,173],[60,113,93]],
     [[177,188,221],[124,112,156],[104,149,191],[100,129,159]],
@@ -280,7 +281,7 @@ function buildDiorama(level,index,fullscreen){
   const random=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296);
   const boothPalettes=[palettes[0],[[139,180,134],[127,113,95],[51,130,148],[48,103,81]],
     [[188,202,216],[128,130,151],[78,135,170],[102,142,150]],[[209,180,126],[146,115,99],[65,151,164],[83,130,103]],[[199,207,216],[133,132,151],[78,135,170],[102,142,150]]];
-  const [grass,stone,water,leaf]=fullscreen?boothPalettes[index]:palettes[(index+level.setNumber-1)%palettes.length];
+  const [grass,stone,water,leaf]=fullscreen?boothPalettes[environmentIndex]:palettes[(index+level.setNumber-1)%palettes.length];
   const faces=[],foundation=[],trees=[];
   const tint=(color,amount)=>color.map(c=>Math.max(0,Math.min(255,c+amount)));
   const face=(vertices,color)=>faces.push({vertices,color});
@@ -367,10 +368,10 @@ function buildDiorama(level,index,fullscreen){
       }
       return top+3;
     };
-    for(let n=0;n<(fullscreen&&index===1?9:7);n++){
+    for(let n=0;n<(fullscreen&&environmentIndex===1?9:7);n++){
       const x=side*(halfGap+14+random()*(113-halfGap)),z=(random()<.55?-1:1)*(25+random()*47);
-      const h=13+random()*17+(fullscreen&&index===1?6:0);
-      trees.push({x,y:terrainY(x,z),z,h,phase:random()*6,broad:fullscreen&&(index===0||index===3)&&n%3===0});
+      const h=13+random()*17+(fullscreen&&environmentIndex===1?6:0);
+      trees.push({x,y:terrainY(x,z),z,h,phase:random()*6,broad:fullscreen&&(environmentIndex===0||environmentIndex===3)&&n%3===0});
     }
     for(let n=0;n<7;n++){
       const x=side*(halfGap+15+random()*(112-halfGap)),z=(random()<.5?-1:1)*(19+random()*57);
@@ -396,7 +397,7 @@ function buildDiorama(level,index,fullscreen){
           const offset=blade-1;
           face([[x+offset-.6,y,z],[x+offset+.6,y,z+.4],[x+offset*1.65,y+h*(blade===1?1:.68),z+.7]],tint(grass,-18-blade*5));
         }
-        if(n%5===0)face([[x-1,y+h,z],[x+1,y+h,z],[x+.5,y+h+.7,z+1],[x-.5,y+h+.7,z+1]],index===3?[242,205,132]:[242,229,191]);
+        if(n%5===0)face([[x-1,y+h,z],[x+1,y+h,z],[x+.5,y+h+.7,z+1],[x-.5,y+h+.7,z+1]],environmentIndex===3?[242,205,132]:[242,229,191]);
       }
       for(let n=0;n<6;n++){
         const x=side*(halfGap+8+n*10);

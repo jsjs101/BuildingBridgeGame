@@ -8,7 +8,7 @@ function boothEnvironment(index,mission){
     {sky:[77,131,146],horizon:[246,211,159],ground:'#a39570',shoulder:'#b9a780',road:'#4c5759',treeDensity:3},
     {sky:[79,89,113],horizon:[199,197,215],ground:'#bfcbd4',shoulder:'#dce3e7',road:'#3c4b55',treeDensity:4}
   ];
-  return {...profiles[index],rain:mission?.weather==='rain',snow:!!mission?.snowfall,harbor:!!mission?.ship,
+  return {...profiles[mission?.environmentIndex??index],rain:mission?.weather==='rain',snow:!!mission?.snowfall,harbor:!!mission?.ship,
     grade:mission?.site.kind==='slope'?(mission.site.leftY-mission.site.rightY)/(mission.site.rightX-mission.site.leftX)*.36:0};
 }
 

@@ -6482,7 +6482,7 @@ if(boothMode)boothExperience=createBridgeBooth({
   startMission(mission,draft,totalStages){
     stopBoothPlay();currentCampaignLevelId=null;currentLevelStageOverride=null;
     const runtime=runtimeStageForLevel(mission,{difficulty:false});runtime.name=`체험 ${mission.number} / ${totalStages}`;
-    if(mission.number===2)runtime.boothForestIndex=1;
+    if(mission.environmentIndex===1)runtime.boothForestIndex=1;
     stages[mission.stageIndex]=runtime;STAGE_BASE[mission.stageIndex]={budget:runtime.budget,load:runtime.load,maxDefl:runtime.maxDefl};
     applyDifficultyProfile();resetStage(mission.stageIndex);
     if(draft){restoreSnapshot(draft.design);stageClock.buildElapsed=draft.buildTimeMs;stageClock.elapsed=draft.stageTimeMs}

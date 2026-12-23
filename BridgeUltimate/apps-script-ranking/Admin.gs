@@ -16,7 +16,7 @@ function ultimateAdmin_(input){
       cache.put('ultimate-admin:'+token,'1',900);
       return ultimateResponse_({ok:true,token});
     }
-    if(typeof input.adminToken!=='string'||!cache.get('ultimate-admin:'+input.adminToken))throw new Error('로그인이 필요하거나 인증이 만료되었습니다.');
+    if(typeof input.adminToken!=='string'||!cache.get('ultimate-admin:'+input.adminToken))return ultimateResponse_({ok:false,code:'AUTH_REQUIRED',error:'로그인이 필요하거나 인증이 만료되었습니다.'});
     if(input.action==='admin_logout'){cache.remove('ultimate-admin:'+input.adminToken);return ultimateResponse_({ok:true})}
     const properties=PropertiesService.getScriptProperties();
     if(input.action==='admin_demo'){
@@ -26,6 +26,10 @@ function ultimateAdmin_(input){
     }
     const sheet=ultimateSheet_(),count=sheet.getLastRow()-1;
     const rows=count?sheet.getRange(2,1,count,ULTIMATE_COLUMNS.length).getValues():[];
+    if(input.action==='admin_monitor'){
+      cache.put('ultimate-admin:'+input.adminToken,'1',900);
+      return ultimateMonitor_(input,rows);
+    }
     if(input.action==='admin_edit'||input.action==='admin_delete'){
       const studentId=String(input.studentId||'').trim();
       const key=input.recordKey||ultimateIdentity_({...input,studentId});

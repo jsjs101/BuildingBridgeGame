@@ -15,47 +15,33 @@ function createBridgeBoothStorage(){
 
 function createBridgeBooth(engine){
   const $=selector=>document.querySelector(selector),storage=engine.storage;
-  const storageKey='ultimate-session-v1';
+  const storageKey='ultimate-three-v1';
   const missions=[
-    {number:2,id:'booth_v2_long',stageIndex:0,type:'main',globalNumber:2,title:'더 긴 다리',concept:'삼각형으로 하중 나누기',
-      objective:'튜토리얼보다 긴 다리에 도로와 목재 골조를 직접 만들고 승용차를 통과시키세요.',
-      site:{kind:'flat',leftX:200,rightX:1000,leftY:390,rightY:390,segments:6},
-      vehicle:'CAR',load:8500,budget:18000,serviceDeflection:64,materials:['road','wood'],conditionCodes:['ROAD_REQUIRED','TRUSS_SUPPORT'],axles:[[-18,.5],[18,.5]],
-      weather:'clear',
-      tip:'먼저 양쪽 지지점을 도로로 연결한 뒤, 목재 삼각형으로 도로를 받쳐 보세요.',
-      prompt:'이 다리에서 빠진 하중 경로를 어디에 보강하면 좋을까요? 연결할 위치를 쉬운 말로 설명해 주세요.'},
-    {number:3,id:'booth_v2_weather',stageIndex:1,type:'main',globalNumber:3,title:'비와 눈 속 오르막',concept:'기상 하중과 강철 보강',
+    {number:2,environmentIndex:2,id:'booth_v2_weather',stageIndex:1,type:'main',globalNumber:2,title:'비와 눈 속 오르막',concept:'기상 하중과 강철 보강',
       objective:'비와 눈이 내리는 오르막 다리를 강철로 보강해 버스를 통과시키세요.',
       site:{kind:'slope',leftX:200,rightX:1000,leftY:430,rightY:330,segments:6},
       vehicle:'BUS',load:14000,budget:39000,serviceDeflection:58,materials:['road','roadHeavy','steel'],conditionCodes:['STEEL_INTRO','HIGH_LOAD'],axles:[[-34,.28],[0,.34],[34,.38]],
       weather:'rain',snowfall:true,extraRoadLoad:7,
       tip:'도로에 비·눈 하중 7 N/u가 더해집니다. 강화 도로와 강철 골조를 직접 설치해 하중을 나눠 보세요.',
       prompt:'이 오르막 다리에 비와 눈으로 7 N/u의 추가 하중이 걸리고 버스가 지나갑니다. 강철을 어디에 연결하면 좋을까요? 쉬운 말로 설명해 주세요.'},
-    {number:4,id:'booth_v2_harbor',stageIndex:2,type:'main',globalNumber:4,title:'배와 화물차의 교차',concept:'항로 확보와 중량 운송',
+    {number:3,environmentIndex:3,id:'booth_v2_harbor',stageIndex:2,type:'main',globalNumber:3,title:'배와 화물차의 교차',concept:'항로 확보와 중량 운송',
       objective:'가운데 항로를 비워 두고, 배와 무거운 화물차를 모두 안전하게 통과시키세요.',
       site:{kind:'crown',leftX:110,rightX:1090,leftY:470,rightY:470,segments:10,curve:-280,rightSupport:'pin',waterY:680,navigation:{centerX:600,minWidth:320,minHeight:430,waterY:680,sweepTop:250}},
       ship:{length:340,height:135,y:565},
       vehicle:'TRUCK',load:18000,budget:68000,serviceDeflection:46,materials:['road','roadHeavy','steel'],conditionCodes:['NAVIGATION_CLEARANCE','HEAVY_TRUCK'],axles:[[-42,.24],[-5,.34],[38,.42]],
       weather:'clear',
       tip:'큰 선박 위로 도로가 아치처럼 솟도록 연결하세요. 노란 항로를 비우고 강철로 보강해 보세요.',
-      prompt:'가운데로 큰 배가 지나가고 18 kN 화물차가 다리를 건너야 합니다. 항로 위로 아치형 도로와 강철 골조를 어떻게 만들면 좋을지 쉬운 말로 설명해 주세요.'},
-    {number:5,id:'booth_v2_cable',stageIndex:3,type:'main',globalNumber:5,title:'아래에서 당기는 케이블',concept:'케이블 인장과 강철 압축',
-      objective:'강화 도로 가운데에서 아래로 강철 기둥을 내리고, 그 아래 끝을 양쪽 지지점에 케이블로 연결해 버스를 통과시키세요.',
-      site:{kind:'flat',leftX:200,rightX:1000,leftY:390,rightY:390,segments:6},
-      vehicle:'BUS',load:13000,budget:22000,serviceDeflection:64,materials:['roadHeavy','steel','cable'],
-      conditionCodes:['ROAD_REQUIRED'],materialLimits:{roadHeavy:6,steel:1},axles:[[-34,.28],[0,.34],[34,.38]],weather:'clear',snowfall:true,bridgeStyle:'underslung',
-      tip:'강화 도로는 최대 6개, 강철은 최대 1개입니다. 가운데에서 아래로 강철 약 140u → 아래 끝과 양쪽 빨간 지지점을 케이블로 연결하세요.',
-      prompt:'강화 도로 최대 6개, 강철 최대 1개만 사용할 수 있는 하부 케이블 교량을 처음 만들고 있어요. 가운데 강철 기둥의 아래 끝을 양쪽 지지점에 케이블로 잇는 순서와 케이블의 인장·기둥의 압축 원리를 쉬운 말로 설명하고, 현재 설계에서 다음에 연결할 위치를 알려 주세요.'}
+      prompt:'가운데로 큰 배가 지나가고 18 kN 화물차가 다리를 건너야 합니다. 항로 위로 아치형 도로와 강철 골조를 어떻게 만들면 좋을지 쉬운 말로 설명해 주세요.'}
+
   ];
   const labels=['첫 다리 연습',...missions.map(mission=>mission.title)];
   const lastStage=labels.length-1;
-  const fresh=()=>({version:3,current:0,furthest:0,started:false,finished:false,statuses:labels.map(()=>'ready'),results:{},drafts:{},designs:{}});
+  const fresh=()=>({version:4,current:0,furthest:0,started:false,finished:false,statuses:labels.map(()=>'ready'),results:{},drafts:{},designs:{}});
   let state=fresh(),loaded=false,resetting=false,unmountMap=null,pendingUnlock=null,closeEnding=null,endingOpening=false;
   try{
     const saved=JSON.parse(storage.getItem(storageKey)||'null');
-    if(saved&&[2,3].includes(saved.version)&&Number.isInteger(saved.current)&&saved.current>=0&&saved.current<labels.length&&Array.isArray(saved.statuses)&&saved.statuses.length>=4){
-      state={...fresh(),...saved,version:3,statuses:labels.map((_,i)=>saved.statuses[i]||'ready')};
-      if(saved.version===2&&saved.finished){state.finished=false;state.current=lastStage;state.furthest=lastStage}
+    if(saved&&saved.version===4&&Number.isInteger(saved.current)&&saved.current>=0&&saved.current<labels.length&&Array.isArray(saved.statuses)&&saved.statuses.length===labels.length){
+      state={...fresh(),...saved,version:4,statuses:labels.map((_,i)=>saved.statuses[i]||'ready')};
     }
   }catch(error){console.warn('[TRUSS LAB] 시연 기록을 새로 시작합니다.',error)}
   state.furthest=Math.min(lastStage,Math.max(state.current,state.furthest||0,...state.statuses.map((status,index)=>status==='ready'?0:index+1)));
@@ -560,9 +546,16 @@ function createBridgeBooth(engine){
   function passDemo(index){
     if(!demoEnabled())return;
     markDevelopment();
+    if(index>0&&!state.rankingClock)state.rankingClock={startedAt:Date.now(),elapsedMs:null};
     if(loaded&&state.current===index)state.designs[index]=engine.captureBridge();
     pause();state.started=true;state.current=index;state.finished=false;
     state.statuses[index]='complete';
+    if(index>0){
+      const mission=missions[index-1],previous=state.results[index];
+      state.results[index]={cost:previous?.cost||0,buildTimeMs:previous?.buildTimeMs||0,ranking:{
+        ...(previous?.ranking||{}),levelId:mission.id,difficulty:engine.difficulty(),passed:true,buildTimeMs:previous?.buildTimeMs||0
+      }};
+    }
     unlockNext(index);
     if(state.rankingClock&&state.statuses.slice(1).every(status=>status==='complete'))state.rankingClock.elapsedMs=Math.max(1,Date.now()-state.rankingClock.startedAt);
     save();next(false);
@@ -582,7 +575,7 @@ function createBridgeBooth(engine){
     const clock=state.rankingClock;
     const elapsed=clock?(clock.elapsedMs??Date.now()-clock.startedAt):0;
     const rows=[['현재 단계',String(state.current+1)+' / '+labels.length],['완료 단계',state.statuses.filter(status=>status==='complete').length+'개'],
-      ['총 경과 시간',engine.formatTime(elapsed)],['랭킹 등록',state.developerUsed?'개발 체험 · 등록 제외':'일반 체험']];
+      ['총 경과 시간',engine.formatTime(elapsed)],['랭킹 등록',demoEnabled()?'데모 · 등록 가능':state.developerUsed?'개발 체험 · 등록 제외':'일반 체험']];
     for(const [label,value] of rows)info.append(element('dt','',label),element('dd','',value));
     $('#boothDeveloperStatus').textContent='';
     developerPanel.showModal();
@@ -708,11 +701,11 @@ function createBridgeBooth(engine){
       save();
       unmountMap?.();unmountMap=null;screen.inert=true;
       closeEnding=mountBoothEnding({
-        bridges:labels.map((title,index)=>({title,design:state.designs[index],environment:boothEnvironment(index,missions[index-1]),completed:state.statuses[index]==='complete'})),
+        bridges:labels.map((title,index)=>({title,sceneryIndex:missions[index-1]?.environmentIndex||0,design:state.designs[index],environment:boothEnvironment(index,missions[index-1]),completed:state.statuses[index]==='complete'})),
         credits,reducedMotion:engine.reducedMotion(),music,musicStarted,closeLabel:"종합 랭킹 보기",
         close:()=>{
           closeEnding();closeEnding=null;screen.inert=false;render();
-          engine.ranking.finish(state.results,state.statuses,state.rankingClock?.elapsedMs,state.developerUsed);
+          engine.ranking.finish(state.results,state.statuses,state.rankingClock?.elapsedMs,state.developerUsed,demoEnabled());
         }
       });
     }catch(error){music.pause();console.error('[TRUSS LAB] 엔딩을 열지 못했습니다.',error);alert('엔딩을 불러오지 못했습니다. 페이지 연결을 확인한 뒤 다시 시도해 주세요.')}
@@ -754,7 +747,7 @@ function createBridgeBooth(engine){
         record:record?'최소 비용 ₩'+record.cost.toLocaleString('ko-KR')+' · '+engine.formatTime(record.buildTimeMs):feature,
         actionLabel:completed?'다시 도전 →':index===0?'연습 시작 →':state.drafts[index]||loaded&&index===state.current?'설계 계속하기 →':'다리 설계하기 →',
         deck:engine.previewDeck(mission),ship:mission?.ship,vehicle:mission?.vehicle||'CAR',materials:mission?.materials||['road','wood'],
-        snowfall:mission?.snowfall,bridgeStyle:mission?.bridgeStyle,environment:boothEnvironment(index,mission)
+        environmentIndex:mission?.environmentIndex||0,snowfall:mission?.snowfall,bridgeStyle:mission?.bridgeStyle,environment:boothEnvironment(index,mission)
       };
     });
     screen.innerHTML=`<section class="dioramaGallery boothDiorama" aria-label="시연 단계 지도">
@@ -778,7 +771,7 @@ function createBridgeBooth(engine){
     utilities.append(button('시연 개발 도구',openDeveloper));
     if(state.current>0&&!state.finished)utilities.append(button(state.current===lastStage?'체험 마무리':'다음 단계 둘러보기',()=>next(true)));
     if(state.finished&&state.statuses[lastStage]==='complete')utilities.append(button('엔딩 다시 보기',showEnding));
-    if(state.statuses.slice(1).every(status=>status==='complete'))utilities.append(button('완주 순위 보기',()=>engine.ranking.finish(state.results,state.statuses,state.rankingClock?.elapsedMs,state.developerUsed)));
+    if(state.statuses.slice(1).every(status=>status==='complete'))utilities.append(button('완주 순위 보기',()=>engine.ranking.finish(state.results,state.statuses,state.rankingClock?.elapsedMs,state.developerUsed,demoEnabled())));
     utilities.append(button(state.finished?'다음 체험자 · 새로 시작':'다음 체험자 · 초기화',()=>{
       if(state.finished||confirm('현재 시연 기록과 대화를 비우고 새 체험을 시작할까요?'))reset();
     }));

@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TRUSS LAB · 개발자</title>
-<link rel="stylesheet" href="ranking.css?v=789b7a245708">
+<link rel="stylesheet" href="ranking.css?v=ee918476ffc1">
 <link rel="stylesheet" href="developer.css?v=80cba3ebce6b">
 </head>
 <body>
 <main>
 <header class="adminHeader">
   <div><span class="adminBrand">TRUSS LAB <i>/</i> 개발자 콘솔</span><h1>시연 관리실</h1><p>참가자의 기록을 확인하고 시연 환경을 관리하세요.</p></div>
-  <a class="adminLink" href="bridge.html">게임으로 돌아가기 <span aria-hidden="true">↗</span></a>
+  <div><a class="adminLink" href="ranking-monitor.html">실시간 랭킹 보드 ↗</a> <a class="adminLink" href="bridge.html">게임으로 돌아가기 <span aria-hidden="true">↗</span></a></div>
 </header>
 <form id="login" class="adminLogin">
   <span class="sectionEyebrow">관리자 인증</span><h2>관리실에 로그인</h2><p>개발자 접근 코드를 입력해 주세요.<br>인증 후 기록 관리와 시연 도구를 사용할 수 있습니다.</p>
@@ -25,7 +25,7 @@
     <section><span>시간 기록 보유</span><strong id="timedCount">—</strong><small>총 경과 시간이 있는 기록</small></section>
     <section><span>시연 환경</span><strong id="modeSummary">—</strong><small>서버에 적용된 운영 모드</small></section>
   </div>
-  <section class="mode"><div><span class="sectionEyebrow">시연 설정</span><h2>데모 테스트 모드</h2><p>켜면 랭킹 저장을 차단합니다. 일반 체험을 재개할 때는 모드를 끄고 새 체험으로 시작하세요.</p></div><button id="demo" role="switch" aria-checked="false">확인 중…</button></section>
+  <section class="mode"><div><span class="sectionEyebrow">시연 설정</span><h2>데모 테스트 모드</h2><p>켜면 단계 패스 기능을 사용할 수 있습니다. 완주 기록은 랭킹에 저장되며 데모 기록으로 표시됩니다.</p></div><button id="demo" role="switch" aria-checked="false">확인 중…</button></section>
   <section class="adminRecords" aria-labelledby="recordsTitle">
     <div class="recordsHeader"><div><span class="sectionEyebrow">참가자 데이터</span><h2 id="recordsTitle">학번별 기록</h2><p>수정할 기록을 찾아 이름, 시간, 시도 횟수를 관리하세요.</p></div>
     <div class="searchField"><label for="filter">학번·이름 검색</label><input id="filter" type="search" placeholder="학번 또는 이름"></div></div>
@@ -48,5 +48,5 @@
 <p id="editStatus" role="status"></p>
 <div class="adminEditorActions"><button type="submit" class="adminPrimary">변경 사항 저장</button><button type="button" id="editCancel">취소</button><button type="button" id="editDelete" class="adminDanger">기록 삭제</button></div>
 </form></dialog>
-<script src="booth-file-assets.js?v=a1214973f93d"></script><script src="developer.js?v=29429fb568c9"></script>
+<script src="booth-file-assets.js?v=279634c94f42"></script><script src="developer.js?v=29429fb568c9"></script>
 </body></html>
